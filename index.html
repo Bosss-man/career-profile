@@ -6,7 +6,9 @@
 <title>TS Kishorkrishna — AI-Forward Senior Data Engineer</title>
 <meta name="description" content="TS Kishorkrishna, AI-forward Senior Data Engineer building AI agents and agentic workflows for data engineering, with deep expertise in Databricks and Snowflake.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="motion.css">
 </head>
 <body>
 
@@ -29,17 +31,21 @@
 
 <header id="home" class="hero">
   <div class="hero-blob"></div>
-  <div class="hero-content reveal">
-    <p class="eyebrow"><span class="ai-badge">AI-forward</span> Senior Data Engineer · Bangalore, India</p>
+  <canvas class="hero-net" aria-hidden="true"></canvas>
+  <div class="hero-content">
+    <p class="eyebrow hero-seq" style="--i:0"><span class="ai-badge">AI-forward</span> Senior Data Engineer · Bangalore, India</p>
     <h1>TS Kishorkrishna</h1>
-    <p class="hero-sub">I build AI agents and agentic workflows for real data engineering work, from curated
+    <p class="hero-rotator hero-seq" style="--i:2"><span class="rot-label">Building</span>
+      <span class="rotator" data-words="agentic AI workflows|AI agents for data pipelines|Databricks Lakehouse platforms|Snowflake &amp; dbt at scale|real-time CDC streaming">agentic AI workflows</span></p>
+    <p class="hero-sub hero-seq" style="--i:3">I build AI agents and agentic workflows for real data engineering work, from curated
       knowledge bases and context engineering to skill-based agents for pipeline root-cause analysis. I bring
       6+ years of deep hands-on expertise in Databricks and Snowflake to make those agents useful in production.</p>
-    <div class="hero-actions">
+    <div class="hero-actions hero-seq" style="--i:4">
       <a href="#ai" class="btn btn-primary">How I work with AI</a>
       <a href="#experience" class="btn btn-ghost">See my work ↓</a>
     </div>
   </div>
+  <a href="#ai" class="scroll-cue" aria-label="Scroll to next section"><span></span></a>
 </header>
 
 <section class="stats reveal">
@@ -61,6 +67,10 @@
       <span class="stat-label">Less pipeline debugging time with a custom AI agent</span>
     </div>
   </div>
+</section>
+
+<section class="marquee" aria-label="Tech I work with">
+  <div class="marquee-track"><span class="ai">Agentic AI</span><span class="ai">AI Agents</span><span class="ai">Context Engineering</span><span class="ai">Harness Engineering</span><span>Databricks</span><span>Snowflake</span><span>Apache Spark</span><span>Kafka</span><span>dbt</span><span>Airflow</span><span>Apache Pinot</span><span>Delta Lake</span><span>Iceberg</span><span>AWS</span><span>Terraform</span><span class="ai">Cursor</span><span class="ai">Databricks Genie</span><span>Polars</span><span>DuckDB</span><span>NiFi</span><span class="ai" aria-hidden="true">Agentic AI</span><span class="ai" aria-hidden="true">AI Agents</span><span class="ai" aria-hidden="true">Context Engineering</span><span class="ai" aria-hidden="true">Harness Engineering</span><span aria-hidden="true">Databricks</span><span aria-hidden="true">Snowflake</span><span aria-hidden="true">Apache Spark</span><span aria-hidden="true">Kafka</span><span aria-hidden="true">dbt</span><span aria-hidden="true">Airflow</span><span aria-hidden="true">Apache Pinot</span><span aria-hidden="true">Delta Lake</span><span aria-hidden="true">Iceberg</span><span aria-hidden="true">AWS</span><span aria-hidden="true">Terraform</span><span class="ai" aria-hidden="true">Cursor</span><span class="ai" aria-hidden="true">Databricks Genie</span><span aria-hidden="true">Polars</span><span aria-hidden="true">DuckDB</span><span aria-hidden="true">NiFi</span></div>
 </section>
 
 <section id="ai" class="ai">
@@ -352,5 +362,6 @@
 </footer>
 
 <script src="script.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>

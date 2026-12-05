@@ -1,0 +1,308 @@
+/* =========================================================
+   Motion layer: hero, marquee, timeline, tilt, magnetic, etc.
+   Every "hidden before animating" state lives inside
+   prefers-reduced-motion: no-preference, so nothing is ever
+   stuck invisible for people who turn motion off.
+   ========================================================= */
+
+/* ---------- Hero: neural-network canvas ---------- */
+.hero-net {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 90% 75% at 50% 45%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 75% at 50% 45%, #000 40%, transparent 100%);
+  opacity: 0;
+  transition: opacity 1.6s ease 0.3s;
+}
+.hero-net.ready { opacity: 1; }
+
+/* ---------- Hero: name letters ---------- */
+.hero h1 .word { display: inline-block; white-space: nowrap; }
+.hero h1 .char {
+  display: inline-block;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Hero: rotating role line ---------- */
+.hero-rotator {
+  font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+  font-weight: 600;
+  color: var(--ink);
+  margin: -0.4rem 0 1.4rem;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.45em;
+  flex-wrap: wrap;
+}
+.hero-rotator .rot-label { color: var(--ink-soft); font-weight: 500; }
+.rotator {
+  position: relative;
+  display: inline-grid;
+  text-align: left;
+  min-width: 1ch;
+  transition: width 0.6s var(--ease-out);
+}
+.rotator .rot-word {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  background: linear-gradient(90deg, #4da3ff, #cb7ce8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.rotator::after {
+  content: "";
+  position: absolute;
+  right: -0.35em;
+  top: 0.12em;
+  bottom: 0.08em;
+  width: 2px;
+  border-radius: 2px;
+  background: #cb7ce8;
+  animation: caret 1.1s steps(1) infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
+
+/* ---------- Hero: scroll cue ---------- */
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 2.2rem;
+  z-index: 1;
+  width: 26px;
+  height: 42px;
+  margin-left: -13px;
+  border: 2px solid rgba(255,255,255,0.35);
+  border-radius: 14px;
+  transition: border-color 0.3s ease, opacity 0.4s ease;
+}
+.scroll-cue:hover { border-color: rgba(255,255,255,0.7); }
+.scroll-cue span {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 4px;
+  height: 8px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: #fff;
+  animation: cue 1.8s var(--ease-out) infinite;
+}
+@keyframes cue {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; }
+  80% { transform: translateY(14px); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* ---------- Hero: staged entrance ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero-seq {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(8px);
+  }
+  .js.is-loaded .hero-seq {
+    animation: seq-in 1s var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 120ms + 150ms);
+  }
+  .js .hero h1 .char {
+    opacity: 0;
+    transform: translateY(0.45em) rotate(6deg);
+    filter: blur(10px);
+  }
+  .js.is-loaded .hero h1 .char {
+    animation: char-in 1.1s var(--ease-out) both;
+    animation-delay: calc(var(--c, 0) * 38ms + 250ms);
+  }
+  .js .scroll-cue { opacity: 0; }
+  .js.is-loaded .scroll-cue { animation: seq-in 1s var(--ease-out) 1.6s both; }
+}
+@keyframes seq-in {
+  from { opacity: 0; transform: translateY(22px); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes char-in {
+  from { opacity: 0; transform: translateY(0.45em) rotate(6deg); filter: blur(10px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+/* ---------- Section headings: masked word rise ---------- */
+.section-head h2 .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.section-head h2 .w > span { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .section-head h2 .w > span {
+    transform: translateY(110%);
+    transition: transform 1s var(--ease-out);
+    transition-delay: calc(var(--wi, 0) * 70ms + 120ms);
+  }
+  .js .section-head.in-view h2 .w > span { transform: none; }
+}
+
+/* ---------- Tech marquee ---------- */
+.marquee {
+  padding: 0;
+  margin-top: -3rem;
+  max-width: 1100px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 0.8rem;
+  animation: marquee 48s linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 100px;
+  background: #1c1c1e;
+  border: 1px solid #2c2c2e;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+.marquee-track span:hover { color: var(--ink); border-color: #4a4a4e; }
+.marquee-track span::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dot, #4da3ff);
+}
+.marquee-track span.ai { --dot: #cb7ce8; color: #e3c4f2; }
+@keyframes marquee { to { transform: translateX(calc(-50% - 0.4rem)); } }
+
+/* ---------- Experience: scroll-drawn timeline ---------- */
+.timeline.has-rail {
+  position: relative;
+  padding-left: 2.6rem;
+}
+.timeline.has-rail::before,
+.timeline-fill {
+  content: "";
+  position: absolute;
+  left: 0.55rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  border-radius: 2px;
+}
+.timeline.has-rail::before { background: #2c2c2e; }
+.timeline-fill {
+  background: linear-gradient(180deg, #4da3ff, #cb7ce8 50%, #34c759);
+  transform-origin: top;
+  transform: scaleY(var(--tl, 0));
+  box-shadow: 0 0 12px rgba(77,163,255,0.5);
+}
+.job { position: relative; }
+.tl-dot {
+  position: absolute;
+  left: calc(-2.6rem + 0.55rem - 6px);
+  top: 2.7rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #000;
+  border: 2px solid #3a3a3c;
+  transition: border-color 0.5s ease, box-shadow 0.5s ease, transform 0.5s var(--ease-out);
+}
+.tl-dot.lit {
+  border-color: var(--dot-color, #4da3ff);
+  box-shadow: 0 0 0 5px rgba(77,163,255,0.12), 0 0 16px var(--dot-color, #4da3ff);
+  transform: scale(1.1);
+}
+.job-blue .tl-dot { --dot-color: #4da3ff; }
+.job-orange .tl-dot { --dot-color: #ff9f0a; }
+.job-green .tl-dot { --dot-color: #34c759; }
+
+/* ---------- Skill pills: cascade in ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .skill-card:not(.in-view) .pills span { opacity: 0; }
+  .js .skill-card.in-view .pills span {
+    animation: pill-in 0.55s var(--ease-out) backwards;
+    animation-delay: calc(var(--pi, 0) * 28ms + 250ms);
+  }
+}
+@keyframes pill-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.92); }
+}
+
+/* ---------- 3D tilt + glare ---------- */
+.tilt { transform-style: preserve-3d; }
+.stat-card.tilt.in-view,
+.ai-card.tilt.in-view {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+.stat-card.tilt.in-view:hover,
+.ai-card.tilt.in-view:hover {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
+}
+.tilt.is-tilting { transition-duration: 0.9s, 0.18s, 0.9s, 0.6s, 0.4s !important; }
+.stat-card { position: relative; overflow: hidden; }
+.tilt .glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(400px circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,0.09), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.tilt:hover .glare { opacity: 1; }
+
+/* ---------- Magnetic buttons ---------- */
+.magnetic {
+  transition: translate 0.5s var(--ease-out), transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out), opacity 0.3s ease, background 0.3s ease;
+}
+.magnetic.is-pulling { transition-duration: 0.15s, 0.45s, 0.45s, 0.3s, 0.3s; }
+
+/* ---------- Cursor glow (desktop only) ---------- */
+.cursor-glow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 520px;
+  height: 520px;
+  margin: -260px 0 0 -260px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(circle, rgba(77,163,255,0.10), rgba(175,82,222,0.06) 40%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.cursor-glow.on { opacity: 1; }
+
+@media (max-width: 860px) {
+  .timeline.has-rail { padding-left: 1.8rem; }
+  .timeline.has-rail::before, .timeline-fill { left: 0.3rem; }
+  .tl-dot { left: calc(-1.8rem + 0.3rem - 6px); top: 2.3rem; width: 12px; height: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-net, .cursor-glow, .scroll-cue span { display: none; }
+  .marquee-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
+  .marquee-track [aria-hidden="true"] { display: none; }
+  .timeline-fill { transform: scaleY(1); }
+}
