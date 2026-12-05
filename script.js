@@ -131,7 +131,7 @@ if (!reduceMotion && !('onpagereveal' in window)) {
   document.querySelectorAll('a[href]').forEach(a => {
     const url = new URL(a.href, location.href);
     const samePage = url.pathname === location.pathname;
-    if (url.origin !== location.origin || samePage || a.target === '_blank') return;
+    if (url.origin !== location.origin || samePage || a.target === '_blank' || a.hasAttribute('download')) return;
     a.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
